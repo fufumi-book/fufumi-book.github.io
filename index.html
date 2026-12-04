@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>音声｜中国ネット用語 表と裏の辞典 第一冊</title>
+<style>
+:root{--bg:#EEF8FD;--card:#fff;--blue:#2F8FB8;--sky:#9DDDF6;--org:#F0862A;--txt:#333;--sub:#7a8a94;--line:#D8EEF7}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,"Hiragino Sans","Noto Sans JP","PingFang SC","Noto Sans SC",sans-serif}
+header{background:var(--sky);padding:22px 18px 16px;text-align:center}
+header .s{font-size:12px;color:#2b5d74;letter-spacing:.08em}
+header h1{margin:6px 0 2px;font-size:21px;line-height:1.35;color:#3b2a1e}
+header h1 b{color:var(--org)}
+header .v{font-size:13px;color:#2b5d74}
+nav{position:sticky;top:0;z-index:5;background:rgba(238,248,253,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:8px;padding:10px 14px 6px}
+.tab{flex:1;border:0;border-radius:999px;padding:9px 0;font-size:15px;font-weight:700;background:#fff;color:var(--blue)}
+.tab.on{background:var(--blue);color:#fff}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 14px 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;font-size:12px;padding:5px 10px;border-radius:999px;background:#fff;color:var(--blue);border:1px solid var(--line);text-decoration:none;white-space:nowrap}
+main{max-width:640px;margin:0 auto;padding:8px 12px 120px}
+h2{font-size:14px;color:var(--blue);margin:22px 4px 8px;scroll-margin-top:110px}
+.row{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:14px;padding:11px 12px;margin:7px 0;cursor:pointer;border:2px solid transparent;scroll-margin-top:120px}
+.row.on{border-color:var(--org)}
+.row.hi{animation:hi 1.6s ease 2}
+@keyframes hi{50%{background:#FFF1E4}}
+.n{width:30px;text-align:center;font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums}
+.w{flex:1;min-width:0}
+.w .z{font-size:18px;font-weight:700;font-family:"PingFang SC","Noto Sans SC","Hiragino Sans GB",sans-serif}
+.w .p{font-size:12px;color:var(--sub);margin-top:1px}
+.b{width:40px;height:40px;border-radius:50%;background:var(--blue);display:grid;place-items:center;flex:none}
+.b svg{width:16px;height:16px;fill:#fff}
+.row.on .b{background:var(--org)}
+.hide{display:none}
+footer{text-align:center;font-size:12px;color:var(--sub);padding:10px 16px 40px;line-height:1.7}
+.auto{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:var(--sub);padding:0 0 8px}
+</style>
+</head>
+<body>
+<header>
+<div class="s">音声ページ</div>
+<h1><b>中国</b>ネット用語<br>表と裏の辞典</h1>
+<div class="v">第一冊・流行語　｜　fufumi</div>
+</header>
+<nav>
+<div class="tabs"><button class="tab on" data-k="本編">本編（72語）</button><button class="tab" data-k="附録">附録</button></div>
+<div class="chips" id="chips"></div>
+<label class="auto"><input type="checkbox" id="auto"> 続けて再生する</label>
+</nav>
+<main id="list"></main>
+<footer>単語をタップすると音声が流れます。<br>本編は著者の声、附録はAI音声です。</footer>
+<audio id="au" preload="none"></audio>
+<script>
+const D=[{"id": "c1", "title": "CHAPTER 01｜ネット事件の現場", "kind": "本編", "items": [{"id": "b01", "n": "01", "w": "老司机", "py": "lǎo sī jī", "f": "b01.mp3"}, {"id": "b02", "n": "02", "w": "翻车", "py": "fān chē", "f": "b02.mp3"}, {"id": "b03", "n": "03", "w": "撞车", "py": "zhuàng chē", "f": "b03.mp3"}, {"id": "b04", "n": "04", "w": "吃瓜", "py": "chī guā", "f": "b04.mp3"}, {"id": "b05", "n": "05", "w": "水军", "py": "shuǐ jūn", "f": "b05.mp3"}, {"id": "b06", "n": "06", "w": "带节奏", "py": "dài jié zòu", "f": "b06.mp3"}, {"id": "b07", "n": "07", "w": "大V", "py": "dà V", "f": "b07.mp3"}, {"id": "b08", "n": "08", "w": "打酱油", "py": "dǎ jiàng yóu", "f": "b08.mp3"}, {"id": "b09", "n": "09", "w": "贴脸开大", "py": "tiē liǎn kāi dà", "f": "b09.mp3"}, {"id": "b10", "n": "10", "w": "小作文", "py": "xiǎo zuò wén", "f": "b10.mp3"}, {"id": "b11", "n": "11", "w": "抓马", "py": "zhuā mǎ", "f": "b11.mp3"}]}, {"id": "c2", "title": "CHAPTER 02｜評価・バズ・ネット反応", "kind": "本編", "items": [{"id": "b12", "n": "12", "w": "开挂", "py": "kāi guà", "f": "b12.mp3"}, {"id": "b13", "n": "13", "w": "硬核", "py": "yìng hé", "f": "b13.mp3"}, {"id": "b14", "n": "14", "w": "杀疯了", "py": "shā fēng le", "f": "b14.mp3"}, {"id": "b15", "n": "15", "w": "神操作", "py": "shén cāo zuò", "f": "b15.mp3"}, {"id": "b16", "n": "16", "w": "天花板", "py": "tiān huā bǎn", "f": "b16.mp3"}, {"id": "b17", "n": "17", "w": "夺笋", "py": "duó sǔn", "f": "b17.mp3"}, {"id": "b18", "n": "18", "w": "大师", "py": "dà shī", "f": "b18.mp3"}, {"id": "b19", "n": "19", "w": "邪修", "py": "xié xiū", "f": "b19.mp3"}, {"id": "b20", "n": "20", "w": "接地气", "py": "jiē dì qì", "f": "b20.mp3"}, {"id": "b21", "n": "21", "w": "拉胯／拉垮", "py": "lā kuà／lā kuǎ", "f": "b21.mp3"}, {"id": "b22", "n": "22", "w": "从夯到拉", "py": "cóng hāng dào lā", "f": "b22.mp3"}]}, {"id": "c3", "title": "CHAPTER 03｜人物ラベル・人間関係", "kind": "本編", "items": [{"id": "b23", "n": "23", "w": "工具人", "py": "gōng jù rén", "f": "b23.mp3"}, {"id": "b24", "n": "24", "w": "凡尔赛", "py": "fán ěr sài", "f": "b24.mp3"}, {"id": "b25", "n": "25", "w": "柠檬精", "py": "níng méng jīng", "f": "b25.mp3"}, {"id": "b26", "n": "26", "w": "土豪", "py": "tǔ háo", "f": "b26.mp3"}, {"id": "b27", "n": "27", "w": "老铁", "py": "lǎo tiě", "f": "b27.mp3"}, {"id": "b28", "n": "28", "w": "狗粮", "py": "gǒu liáng", "f": "b28.mp3"}, {"id": "b29", "n": "29", "w": "舔狗", "py": "tiǎn gǒu", "f": "b29.mp3"}, {"id": "b30", "n": "30", "w": "白月光", "py": "bái yuè guāng", "f": "b30.mp3"}, {"id": "b31", "n": "31", "w": "朱砂痣", "py": "zhū shā zhì", "f": "b31.mp3"}, {"id": "b32", "n": "32", "w": "海淀妈妈", "py": "hǎi diàn mā ma", "f": "b32.mp3"}, {"id": "b33", "n": "33", "w": "小镇做题家", "py": "xiǎo zhèn zuò tí jiā", "f": "b33.mp3"}, {"id": "b34", "n": "34", "w": "大聪明", "py": "dà cōng míng", "f": "b34.mp3"}]}, {"id": "c4", "title": "CHAPTER 04｜感情・状態・生き方", "kind": "本編", "items": [{"id": "b35", "n": "35", "w": "社死", "py": "shè sǐ", "f": "b35.mp3"}, {"id": "b36", "n": "36", "w": "摆烂", "py": "bǎi làn", "f": "b36.mp3"}, {"id": "b37", "n": "37", "w": "佛系", "py": "fó xì", "f": "b37.mp3"}, {"id": "b38", "n": "38", "w": "emo", "py": "emo", "f": "b38.mp3"}, {"id": "b39", "n": "39", "w": "心塞", "py": "xīn sāi", "f": "b39.mp3"}, {"id": "b40", "n": "40", "w": "躺赢", "py": "tǎng yíng", "f": "b40.mp3"}, {"id": "b41", "n": "41", "w": "躺平", "py": "tǎng píng", "f": "b41.mp3"}, {"id": "b42", "n": "42", "w": "上岸", "py": "shàng àn", "f": "b42.mp3"}]}, {"id": "c5", "title": "CHAPTER 05｜仕事・競争・ビジネス", "kind": "本編", "items": [{"id": "b43", "n": "43", "w": "摸鱼", "py": "mō yú", "f": "b43.mp3"}, {"id": "b44", "n": "44", "w": "搬砖", "py": "bān zhuān", "f": "b44.mp3"}, {"id": "b45", "n": "45", "w": "赛道", "py": "sài dào", "f": "b45.mp3"}, {"id": "b46", "n": "46", "w": "蓝海", "py": "lán hǎi", "f": "b46.mp3"}, {"id": "b47", "n": "47", "w": "降维打击", "py": "jiàng wéi dǎ jī", "f": "b47.mp3"}, {"id": "b48", "n": "48", "w": "996", "py": "jiǔ jiǔ liù", "f": "b48.mp3"}, {"id": "b49", "n": "49", "w": "牛马", "py": "niú mǎ", "f": "b49.mp3"}, {"id": "b50", "n": "50", "w": "画大饼", "py": "huà dà bǐng", "f": "b50.mp3"}]}, {"id": "c6", "title": "CHAPTER 06｜消費・マーケティング", "kind": "本編", "items": [{"id": "b51", "n": "51", "w": "种草", "py": "zhòng cǎo", "f": "b51.mp3"}, {"id": "b52", "n": "52", "w": "安利", "py": "ān lì", "f": "b52.mp3"}, {"id": "b53", "n": "53", "w": "打卡", "py": "dǎ kǎ", "f": "b53.mp3"}, {"id": "b54", "n": "54", "w": "踩雷", "py": "cǎi léi", "f": "b54.mp3"}, {"id": "b55", "n": "55", "w": "拔草", "py": "bá cǎo", "f": "b55.mp3"}, {"id": "b56", "n": "56", "w": "剁手", "py": "duò shǒu", "f": "b56.mp3"}, {"id": "b57", "n": "57", "w": "吃土", "py": "chī tǔ", "f": "b57.mp3"}, {"id": "b58", "n": "58", "w": "薅羊毛", "py": "hāo yáng máo", "f": "b58.mp3"}, {"id": "b59", "n": "59", "w": "套路", "py": "tào lù", "f": "b59.mp3"}, {"id": "b60", "n": "60", "w": "韭菜", "py": "jiǔ cài", "f": "b60.mp3"}]}, {"id": "c7", "title": "CHAPTER 07｜コンテンツ・娯楽文化", "kind": "本編", "items": [{"id": "b61", "n": "61", "w": "画风突变", "py": "huà fēng tū biàn", "f": "b61.mp3"}, {"id": "b62", "n": "62", "w": "下饭", "py": "xià fàn", "f": "b62.mp3"}, {"id": "b63", "n": "63", "w": "鸡汤", "py": "jī tāng", "f": "b63.mp3"}, {"id": "b64", "n": "64", "w": "粉丝", "py": "fěn sī", "f": "b64.mp3"}, {"id": "b65", "n": "65", "w": "爱豆", "py": "ài dòu", "f": "b65.mp3"}, {"id": "b66", "n": "66", "w": "走穴", "py": "zǒu xué", "f": "b66.mp3"}, {"id": "b67", "n": "67", "w": "小鲜肉", "py": "xiǎo xiān ròu", "f": "b67.mp3"}, {"id": "b68", "n": "68", "w": "鬼畜", "py": "guǐ chù", "f": "b68.mp3"}, {"id": "b69", "n": "69", "w": "做头发", "py": "zuò tóu fa", "f": "b69.mp3"}, {"id": "b70", "n": "70", "w": "be like", "py": "be like", "f": "b70.mp3"}]}, {"id": "c8", "title": "CHAPTER 08｜婉曲表現・ブラックユーモア", "kind": "本編", "items": [{"id": "b71", "n": "71", "w": "踩缝纫机", "py": "cǎi féng rèn jī", "f": "b71.mp3"}, {"id": "b72", "n": "72", "w": "菊花", "py": "jú huā", "f": "b72.mp3"}]}, {"id": "xA", "title": "附録 A｜ネットの壁・検閲・言い換え", "kind": "附録", "items": [{"id": "a01", "n": "1", "w": "墙シリーズ", "py": "qiáng", "f": "a01.mp3"}, {"id": "a02", "n": "2", "w": "梯子", "py": "tī zi", "f": "a02.mp3"}, {"id": "a03", "n": "3", "w": "无界", "py": "wú jiè", "f": "a03.mp3"}, {"id": "a04", "n": "4", "w": "蓝灯", "py": "lán dēng", "f": "a04.mp3"}, {"id": "a05", "n": "5", "w": "404", "py": "sì líng sì", "f": "a05.mp3"}, {"id": "a06", "n": "6", "w": "喝茶", "py": "hē chá", "f": "a06.mp3"}, {"id": "a07", "n": "7", "w": "河蟹", "py": "hé xiè", "f": "a07.mp3"}]}, {"id": "xB", "title": "附録 B｜歴史への暗示と放送史", "kind": "附録", "items": [{"id": "a08", "n": "8", "w": "蛋炒饭", "py": "dàn chǎo fàn", "f": "a08.mp3"}, {"id": "a09", "n": "9", "w": "64", "py": "liù sì", "f": "a09.mp3"}, {"id": "a10", "n": "10", "w": "茉莉花", "py": "mò lì huā", "f": "a10.mp3"}, {"id": "a11", "n": "11", "w": "迎客松", "py": "yíng kè sōng", "f": "a11.mp3"}]}, {"id": "xC", "title": "附録 C｜政治・社会のラベル", "kind": "附録", "items": [{"id": "a12", "n": "12", "w": "小粉红", "py": "xiǎo fěn hóng", "f": "a12.mp3"}, {"id": "a13", "n": "13", "w": "战狼", "py": "zhàn láng", "f": "a13.mp3"}, {"id": "a14", "n": "14", "w": "帝吧出征", "py": "dì bā chū zhēng", "f": "a14.mp3"}, {"id": "a15", "n": "15", "w": "五毛", "py": "wǔ máo", "f": "a15.mp3"}, {"id": "a16", "n": "16", "w": "赵家人", "py": "zhào jiā rén", "f": "a16.mp3"}, {"id": "a17", "n": "17", "w": "走线", "py": "zǒu xiàn", "f": "a17.mp3"}]}, {"id": "xD", "title": "附録 D｜ネット流行語・俗語：人物ラベルと人間関係", "kind": "附録", "items": [{"id": "a18", "n": "18", "w": "外围", "py": "wài wéi", "f": "a18.mp3"}, {"id": "a19", "n": "19", "w": "普信男", "py": "pǔ xìn nán", "f": "a19.mp3"}, {"id": "a20", "n": "20", "w": "凤凰男", "py": "fèng huáng nán", "f": "a20.mp3"}, {"id": "a21", "n": "21", "w": "绿茶", "py": "lǜ chá", "f": "a21.mp3"}, {"id": "a22", "n": "22", "w": "小仙女", "py": "xiǎo xiān nǚ", "f": "a22.mp3"}, {"id": "a23", "n": "23", "w": "捞女", "py": "lāo nǚ", "f": "a23.mp3"}]}, {"id": "xE", "title": "附録 E｜政治人物のネット上の呼び方", "kind": "附録", "items": [{"id": "a24", "n": "24", "w": "川建国", "py": "chuān jiàn guó", "f": "a24.mp3"}, {"id": "a25", "n": "25", "w": "普大帝", "py": "pǔ dà dì", "f": "a25.mp3"}, {"id": "a26", "n": "26", "w": "金三胖・三胖", "py": "jīn sān pàng／sān pàng", "f": "a26.mp3"}, {"id": "a27", "n": "27", "w": "老巫婆・老妖婆", "py": "lǎo wū pó／lǎo yāo pó", "f": "a27.mp3"}, {"id": "a28", "n": "28", "w": "鲁比奥・卢比奥", "py": "lǔ bǐ ào／lú bǐ ào", "f": "a28.mp3"}]}, {"id": "xF", "title": "附録 F｜国名のネット上の言い換え", "kind": "附録", "items": [{"id": "a29", "n": "29", "w": "小日子", "py": "xiǎo rì zi", "f": "a29.mp3"}, {"id": "a30", "n": "30", "w": "脚盆", "py": "jiǎo pén", "f": "a30.mp3"}, {"id": "a31", "n": "31", "w": "漂亮国・美丽国", "py": "piào liang guó／měi lì guó", "f": "a31.mp3"}]}, {"id": "xG", "title": "附録 G｜職場ことばの建前と本音", "kind": "附録", "items": [{"id": "g01", "n": "1", "w": "赋能", "py": "fù néng", "f": "g01.mp3"}, {"id": "g02", "n": "2", "w": "对齐", "py": "duì qí", "f": "g02.mp3"}, {"id": "g03", "n": "3", "w": "闭环", "py": "bì huán", "f": "g03.mp3"}, {"id": "g04", "n": "4", "w": "抓手", "py": "zhuā shǒu", "f": "g04.mp3"}, {"id": "g05", "n": "5", "w": "颗粒度", "py": "kē lì dù", "f": "g05.mp3"}, {"id": "g06", "n": "6", "w": "全能型人才", "py": "quán néng xíng rén cái", "f": "g06.mp3"}, {"id": "g07", "n": "7", "w": "主人翁意识", "py": "zhǔ rén wēng yì shí", "f": "g07.mp3"}, {"id": "g08", "n": "8", "w": "自驱力", "py": "zì qū lì", "f": "g08.mp3"}, {"id": "g09", "n": "9", "w": "抗压能力强", "py": "kàng yā néng lì qiáng", "f": "g09.mp3"}, {"id": "g10", "n": "10", "w": "复盘", "py": "fù pán", "f": "g10.mp3"}, {"id": "g11", "n": "11", "w": "格局要放大", "py": "gé jú yào fàng dà", "f": "g11.mp3"}, {"id": "g12", "n": "12", "w": "优化／结构性调整", "py": "yōu huà／jié gòu xìng tiáo zhěng", "f": "g12.mp3"}, {"id": "g13", "n": "13", "w": "结果导向", "py": "jié guǒ dǎo xiàng", "f": "g13.mp3"}, {"id": "g14", "n": "14", "w": "360度评价", "py": "sān bǎi liù shí dù píng jià", "f": "g14.mp3"}, {"id": "g15", "n": "15", "w": "弹性工作制", "py": "tán xìng gōng zuò zhì", "f": "g15.mp3"}, {"id": "g16", "n": "16", "w": "向社会输送人才／毕业", "py": "xiàng shè huì shū sòng rén cái／bì yè", "f": "g16.mp3"}, {"id": "g17", "n": "17", "w": "有福报", "py": "yǒu fú bào", "f": "g17.mp3"}]}, {"id": "xH", "title": "附録 H｜返事の温度と、言葉の含み", "kind": "附録", "items": [{"id": "h01", "n": "1", "w": "原则上可以／原则上不行", "py": "yuán zé shàng kě yǐ／yuán zé shàng bù xíng", "f": "h01.mp3"}, {"id": "h02", "n": "2", "w": "下次一定", "py": "xià cì yí dìng", "f": "h02.mp3"}, {"id": "h03", "n": "3", "w": "呵呵／呵呵哒", "py": "hē hē／hē hē dā", "f": "h03.mp3"}, {"id": "h04", "n": "4", "w": "好人／好人卡", "py": "hǎo rén／hǎo rén kǎ", "f": "h04.mp3"}, {"id": "h05", "n": "5", "w": "老实人", "py": "lǎo shi rén", "f": "h05.mp3"}, {"id": "h06", "n": "6", "w": "正能量", "py": "zhèng néng liàng", "f": "h06.mp3"}]}, {"id": "xI", "title": "附録 I｜人物・集団・国への短い呼び方", "kind": "附録", "items": [{"id": "i01", "n": "1", "w": "懂王", "py": "dǒng wáng", "f": "i01.mp3"}, {"id": "i02", "n": "2", "w": "睡王", "py": "shuì wáng", "f": "i02.mp3"}, {"id": "i03", "n": "3", "w": "公知", "py": "gōng zhī", "f": "i03.mp3"}, {"id": "i04", "n": "4", "w": "1450", "py": "yī sì wǔ líng", "f": "i04.mp3"}, {"id": "i05", "n": "5", "w": "巴铁", "py": "bā tiě", "f": "i05.mp3"}]}, {"id": "xJ", "title": "附録 J｜地域の呼び名と、受け取り方の違い", "kind": "附録", "items": [{"id": "j01", "n": "1", "w": "港漂", "py": "gǎng piāo", "f": "j01.mp3"}, {"id": "j02", "n": "2", "w": "废青", "py": "fèi qīng", "f": "j02.mp3"}, {"id": "j03", "n": "3", "w": "撈鬆（捞松）", "py": "広東語の読み：laau1 sung1", "f": "j03.mp3"}, {"id": "j04", "n": "4", "w": "宇宙中心曹县", "py": "yǔ zhòu zhōng xīn Cáo xiàn", "f": "j04.mp3"}, {"id": "j05", "n": "5", "w": "南方小土豆", "py": "nán fāng xiǎo tǔ dòu", "f": "j05.mp3"}, {"id": "j06", "n": "6", "w": "小砂糖橘", "py": "xiǎo shā táng jú", "f": "j06.mp3"}, {"id": "j07", "n": "7", "w": "食花生", "py": "広東語の読み：sik6 faa1 sang1", "f": "j07.mp3"}, {"id": "j08", "n": "8", "w": "爆雷", "py": "bào léi", "f": "j08.mp3"}, {"id": "j09", "n": "9", "w": "鄉民", "py": "xiāng mín", "f": "j09.mp3"}, {"id": "j10", "n": "10", "w": "酸民", "py": "suān mín", "f": "j10.mp3"}, {"id": "j11", "n": "11", "w": "疊碼仔（叠码仔）", "py": "広東語の読み：dip6 maa5 zai2", "f": "j11.mp3"}]}, {"id": "xK", "title": "附録 K｜近年の用例ノート（2023～2026年）", "kind": "附録", "items": [{"id": "k01", "n": "1", "w": "外耗", "py": "wài hào", "f": "k01.mp3"}, {"id": "k02", "n": "2", "w": "丝瓜汤文学", "py": "sī guā tāng wén xué", "f": "k02.mp3"}, {"id": "k03", "n": "3", "w": "如何呢，又能怎", "py": "rú hé ne, yòu néng zěn", "f": "k03.mp3"}, {"id": "k04", "n": "4", "w": "我要验牌", "py": "wǒ yào yàn pái", "f": "k04.mp3"}, {"id": "k05", "n": "5", "w": "龙虾／养龙虾", "py": "lóng xiā／yǎng lóng xiā", "f": "k05.mp3"}, {"id": "k06", "n": "6", "w": "酸黄瓜", "py": "suān huáng guā", "f": "k06.mp3"}]}];
+const list=document.getElementById('list'),chips=document.getElementById('chips'),au=document.getElementById('au'),auto=document.getElementById('auto');
+const play='<svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg>',pause='<svg viewBox="0 0 16 16"><path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></svg>';
+let order=[],cur=null;
+D.forEach(s=>{
+  const h=document.createElement('h2');h.id=s.id;h.textContent=s.title;h.dataset.k=s.kind;list.appendChild(h);
+  const c=document.createElement('a');c.className='chip';c.href='#'+s.id;c.dataset.k=s.kind;
+  c.textContent=s.kind==='本編'?s.title.replace(/^CHAPTER (\d+)｜/,(m,a)=>'第'+(+a)+'章 '):s.title.replace(/^附録 /,'').replace(/｜.*/,'');chips.appendChild(c);
+  s.items.forEach(it=>{
+    const r=document.createElement('div');r.className='row';r.id=it.id;r.dataset.k=s.kind;r.dataset.f=it.f;
+    r.innerHTML='<div class="n">'+it.n+'</div><div class="w"><div class="z" lang="zh-CN"></div><div class="p"></div></div><div class="b">'+play+'</div>';
+    r.querySelector('.z').textContent=it.w;r.querySelector('.p').textContent=it.py;
+    r.onclick=()=>toggle(r);list.appendChild(r);order.push(r);
+  });
+});
+function setOn(r,on){r.classList.toggle('on',on);r.querySelector('.b').innerHTML=on?pause:play}
+function toggle(r){
+  if(cur===r&&!au.paused){au.pause();return}
+  if(cur!==r){if(cur)setOn(cur,false);cur=r;au.src='audio/'+r.dataset.f}
+  au.play();setOn(r,true);
+}
+au.onpause=()=>{if(cur)setOn(cur,false)};
+au.onplay=()=>{if(cur)setOn(cur,true)};
+au.onended=()=>{if(!cur)return;setOn(cur,false);if(auto.checked){const i=order.indexOf(cur);const n=order[i+1];if(n&&n.dataset.k===cur.dataset.k){n.scrollIntoView({behavior:'smooth',block:'center'});toggle(n)}}};
+function show(k){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.k===k));
+  document.querySelectorAll('[data-k]').forEach(e=>{if(!e.classList.contains('tab'))e.classList.toggle('hide',e.dataset.k!==k)});
+}
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{show(t.dataset.k);window.scrollTo({top:0})});
+function fromHash(){
+  const id=location.hash.slice(1);const el=id&&document.getElementById(id);
+  if(!el){show('本編');return}
+  show(el.dataset.k);setTimeout(()=>{el.scrollIntoView({block:el.classList.contains('row')?'center':'start'});if(el.classList.contains('row')){el.classList.remove('hi');void el.offsetWidth;el.classList.add('hi')}},50);
+}
+window.addEventListener('hashchange',fromHash);fromHash();
+</script>
+</body>
+</html>
